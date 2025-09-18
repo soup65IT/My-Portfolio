@@ -1,0 +1,137 @@
+
+body {
+  margin: 0;
+  font-family: 'Share Tech Mono', monospace;
+  background-color: #0f0f0f;
+  color: #e0e0e0;
+  overflow-x: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 300px;
+  background-color: #1f1f1f;
+  padding: 2rem;
+  text-align: center;
+  border-right: 2px solid #00ffcc;
+}
+
+.profile-pic {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 3px solid #00ffcc;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  color: #00ffcc;
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  color: #ff4081;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.content {
+  flex: 1;
+  padding: 2rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+h2 {
+  color: #00ffcc;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+
+.skill-bar {
+  margin-bottom: 1.5rem;
+}
+
+.skill-bar span {
+  color: #ff4081;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.bar {
+  width: 100%;
+  height: 12px;
+  background-color: #1f1f1f;
+  border: 1px solid #00ffcc;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar::after {
+  content: '';
+  position: absolute;
+  height: 100%;
+  background-color: #00ffcc;
+  animation: fillBar 1.9s ease-out forwards;
+}
+
+.bar.html::after { width: 87%; }
+.bar.css::after { width: 76%; }
+.bar.js::after { width: 58%; };
+
+@keyframes fillBar {
+  from { width: 0; }
+  to { width: inherit; }
+}
+
+
+.project-card {
+  background-color: #1f1f1f;
+  padding: 1rem;
+  border-left: 4px solid #ff4081;
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(255, 64, 129, 0.3);
+}
+
+
+footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 2rem;
+}
+
+
+#matrix {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  background: #0f0f0f;
+}
+

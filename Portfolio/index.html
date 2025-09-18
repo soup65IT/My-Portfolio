@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Călăraș Alexandru — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link rel = "icon" href = "img/favicon.png" type = "img/icon.png">
+</head>
+<body>
+
+    <canvas id = "matrix"></canvas>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+</script>
+
+
+  <div class="container">
+    <aside class="sidebar">
+      <img src="img/Profiles.png" alt="Călăraș Alexandru" class="profile-pic" />
+      <h1>Călăraș Alexandru</h1>
+      <p class="subtitle">Web Developer & Car Enthusiast</p>
+    </aside>
+
+    <main class="content">
+      <section class="about">
+        <h2>About Me</h2>
+        <p>I'm Călăraș Alexandru, 19 y.o. from Moldova. Car enthusiast, gamer, and passionate coder.</p>
+      </section>
+
+      <section class="who">
+        <h2>Who I Am</h2>
+        <ul>
+          <li><strong>Age:</strong> 19</li>
+          <li><strong>Location:</strong> Moldova</li>
+          <li><strong>Hobbies:</strong> Cars, Gaming, Coding, Driving, Exploring new tech</li>
+          <li><strong>Goal:</strong> To become a proficient web developer and create amazing web applications.</li>
+        </ul>
+      </section>
+
+      <section class="skills">
+        <h2>My Skills</h2>
+        <div class="skill-bar"><span>HTML</span><div class="bar html"></div></div>
+        <div class="skill-bar"><span>CSS</span><div class="bar css"></div></div>
+        <div class="skill-bar"><span>JavaScript</span><div class="bar js"></div></div>  
+      </section>
+
+      <section class="projects">
+  <h2>My Projects</h2>
+
+  <div class="project-card" onclick="toggleProject(this)">
+    <h3>Student Job Portal</h3>
+    <p class="short">First Project</p>
+    <div class="details">
+      <p>Project about My Favorite car brand.</p>
+      <ul>
+        <li>🔧 Technologies: HTML, CSS, JavaScript</li>
+        <li>🌐 <a href="https://github.com/soup65IT/Bmw-History-Most-The-Legends-/tree/main/BMW%20History%20Most%20legendary%20models" target="_blank">My Project</a></li>
+        <li>📁 <a href="https://github.com/soup65IT" target="_blank">My Profile on github</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="project-card" onclick="toggleProject(this)">
+    <h3>Personal Website</h3>
+    <p class="short">A moody, expressive portfolio</p>
+    <div class="details">
+      <p>Dark-themed site that reflects my identity and emotions through design.</p>
+      <ul>
+        <li>🎨 Technologies: HTML, CSS, JavaScript</li>
+        <li>🌐 <a href="https://your-site.com" target="_blank">Live Site</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+      
+
+      <footer>
+        <p>© 2025 Călăraș Alexandru. All rights reserved.</p>
+      </footer>
+    </main>
+  </div>
+<script>
+  const canvas = document.getElementById("matrix");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const letters = "01";
+  const fontSize = 14;
+  const columns = canvas.width / fontSize;
+  const drops = Array(Math.floor(columns)).fill(1);
+
+  function drawMatrix() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ffcc";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters[Math.floor(Math.random() * letters.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+
+  setInterval(drawMatrix, 50);
+</script>
+</body>
+</html>
